@@ -1,10 +1,10 @@
 # Estado del desarrollo
 
-_Estado documentado a 14 de noviembre de 2026._
+_Estado documentado a 8 de diciembre de 2026._
 
 ## Situación actual
 
-El proyecto está en fase de definición y documentación. El repositorio es una plantilla de monorepo y todavía no contiene una aplicación funcional de TrackFlow.
+El proyecto combina documentación y una primera implementación funcional estática del sitio público de TrackFlow en `uis/website/`. El repositorio todavía no contiene APIs, backoffice, agentes de producto ni infraestructura de despliegue implementados.
 
 ### Documentación completada
 
@@ -21,8 +21,14 @@ El proyecto está en fase de definición y documentación. El repositorio es una
 - El paquete `@repo/shared-types` contiene tipos TypeScript básicos de ejemplo.
 - `skills/data-analysis/scripts/pandas_clean.py` es un ejemplo de limpieza exploratoria con pandas.
 - `.devcontainer/devcontainer.json` configura el entorno de desarrollo.
-- No se encontraron aplicaciones de interfaz, APIs, agentes de producto, servidores MCP, workflows ni infraestructura de despliegue implementados. La skill de mantenimiento en `.agents/` es configuración del agente, no un agente de producto.
-- No se encontraron configuración de CI ni pruebas de producto.
+- `uis/website/index.html` contiene la landing page bilingüe, estructura HTML semántica, Tailwind CSS mediante CDN, datos JSON-LD y una galería operativa responsiva.
+- `uis/website/application.html` contiene el formulario de solicitud en tres fases.
+- `uis/website/validation.js` contiene validación en navegador, mensajes bilingües y modales accesibles.
+- Las páginas `index.html` y `application.html` responden correctamente por HTTP en el servidor local del puerto 3000.
+- La landing pasó pruebas responsivas en desktop, tableta y móvil sin overflow horizontal ni errores de consola; las imágenes operativas se sirven localmente.
+- La captura Lighthouse registrada para la landing, tomada en vista móvil, muestra rendimiento 91, accesibilidad 96, mejores prácticas 96 y SEO 66. El umbral mínimo de 80 y el objetivo ideal superior a 90 aplican al indicador de rendimiento, que cumple ambos; las otras categorías se registran sin ese umbral.
+- No se encontraron APIs, agentes de producto, servidores MCP, workflows ni infraestructura de despliegue implementados. La skill de mantenimiento en `.agents/` es configuración del agente, no un agente de producto.
+- No se encontró una configuración completa de CI ni pruebas automatizadas del sitio.
 
 ## Próximos pasos pendientes de decisión
 
@@ -31,7 +37,7 @@ No se han acordado responsables ni fechas. Los siguientes elementos son temas de
 1. Confirmar las discrepancias en las fuentes sobre los mercados de TrackFlow y los nombres de su dirección.
 2. Verificar en VS Code Copilot Chat la carga efectiva de las reglas referenciadas desde `AGENTS.md` y la disponibilidad/invocación de la skill. La referencia local documenta las ubicaciones, pero esta verificación de ejecución no está registrada.
 3. Decidir la arquitectura de backend y si se adoptará FastAPI; las rutas de las aplicaciones están documentadas, pero no hay implementación ni decisión de despliegue.
-4. Acordar criterios de aceptación medibles para las primeras entregas, incluyendo fuentes de medición, líneas base y umbrales cuando corresponda.
+4. Acordar criterios de aceptación medibles para las entregas pendientes. Para el sitio web, el rendimiento Lighthouse debe alcanzar 80 como mínimo y superar 90 como objetivo ideal; la captura registrada muestra 91.
 
 ## Criterio para actualizar este estado
 

@@ -51,10 +51,11 @@ Estás construyendo **una sola empresa** a lo largo de muchos hitos y proyectos.
 
 ## Estado actual de la plantilla
 
-> 💡 Actualmente el repositorio ofrece solo una **estructura base de carpetas y documentación**. Todavía no incluye aplicaciones ejecutables ni scripts globales en la raíz.
+> 💡 El repositorio conserva una **estructura base de carpetas y documentación**, y ya incluye un sitio web estático ejecutable en `uis/website/`. Todavía no hay un runner global en la raíz ni otras aplicaciones de producto implementadas.
 >
 > - `CONTEXT.md` y `CONTEXT.es.md` contienen el contexto de TrackFlow; algunas discrepancias de las fuentes están señaladas como pendientes de confirmación.
 > - Existe un `AGENTS.md` en la raíz con la convención de idioma para la documentación.
+> - El sitio web se sirve desde la raíz con `npx http-server uis/website -p 3000 -a 0.0.0.0 -c-1`.
 > - Existe metadata del paquete compartido en `packages/shared/package.json` (`@repo/shared-types`), pero aún no hay runner de workspace en raíz.
 
 ---
@@ -68,7 +69,7 @@ Lee el `README.md` enlazado dentro de cada carpeta antes de empezar a programar 
 | Ruta                         | Propósito                                                            | Qué haces aquí                                                                                               |
 | ---------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`CONTEXT.md`](./CONTEXT.md) | Contexto empresarial compartido; en este repositorio describe TrackFlow y tiene una versión en español en `CONTEXT.es.md` | **Primer paso:** revisa el contexto y confirma las discrepancias pendientes antes de usarlo en apps, agentes o prompts |
-| `docker-compose.yml`         | Orquestación local de todo el stack                                  | Mantener en la raíz del repo — conecta `services/`, bases de datos y otros contenedores desde un solo lugar  |
+| `docker-compose.yml` (previsto; aún no existe) | Orquestación local de todo el stack | Cuando se defina, mantenerlo en la raíz para conectar `services/`, bases de datos y otros contenedores |
 | `README.md` / `README.es.md` | Esta guía                                                            | Orientación — estás aquí                                                                                     |
 
 ### `uis/` — interfaces de usuario
@@ -266,13 +267,15 @@ Guía rápida de decisión:
 
 ---
 
-## Estructura del repositorio (árbol)
+## Estructura prevista del repositorio (árbol)
+
+Este árbol es una guía de organización; no afirma que todos los archivos o componentes previstos ya estén implementados.
 
 ```text
 ai-engineering-company-project-monorepo/
 ├── README.md / README.es.md   # Esta guía
 ├── CONTEXT.md                 # ← Contexto empresarial actual de TrackFlow; confirmar discrepancias pendientes
-├── docker-compose.yml         # ← Orquestación local (raíz del repo)
+├── docker-compose.yml         # (previsto; aún no existe)
 ├── uis/                       # Frontends (website, backoffice, dashboards)
 ├── services/                  # Backend; la API centralizada es una recomendación inicial
 ├── data/
