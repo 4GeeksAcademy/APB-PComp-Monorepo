@@ -51,12 +51,13 @@ Estás construyendo **una sola empresa** a lo largo de muchos hitos y proyectos.
 
 ## Estado actual de la plantilla
 
-> 💡 El repositorio conserva una **estructura base de carpetas y documentación**, y ya incluye un sitio web estático ejecutable en `uis/website/`. Todavía no hay un runner global en la raíz ni otras aplicaciones de producto implementadas.
+> 💡 El repositorio conserva una **estructura base de carpetas y documentación**, y ya incluye un sitio web estático ejecutable en `uis/website/`. El Hito 2 añade utilidades TypeScript y una página interna de pruebas, no una aplicación de gestión completa. Todavía no hay un runner global en la raíz.
 >
 > - `CONTEXT.md` y `CONTEXT.es.md` contienen el contexto de TrackFlow; algunas discrepancias de las fuentes están señaladas como pendientes de confirmación.
 > - Existe un `AGENTS.md` en la raíz con la convención de idioma para la documentación.
 > - El sitio web se sirve desde la raíz con `npx http-server uis/website -p 3000 -a 0.0.0.0 -c-1`.
 > - Existe metadata del paquete compartido en `packages/shared/package.json` (`@repo/shared-types`), pero aún no hay runner de workspace en raíz.
+> - Las utilidades del Hito 2 están en `packages/trackflow-data/`; la preparación y ejecución de su página de pruebas se explican en `uis/backoffice/README.md`.
 
 ---
 

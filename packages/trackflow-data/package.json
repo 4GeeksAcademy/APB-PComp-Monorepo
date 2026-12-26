@@ -1,0 +1,18 @@
+{
+  "name": "@trackflow/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "build:demo": "tsc --project ../../uis/backoffice/tsconfig.json && esbuild ../../uis/backoffice/src/main.ts --bundle --format=esm --outfile=../../uis/backoffice/dist/app.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  }
+}
