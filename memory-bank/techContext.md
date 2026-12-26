@@ -25,8 +25,12 @@ Lo anterior describe el entorno de desarrollo. No demuestra qué runtimes, depen
 - `packages/shared/package.json` declara el paquete privado `@repo/shared-types`, versión `0.0.1`. No define scripts de ejecución, compilación o pruebas.
 - `packages/shared/types/index.ts` contiene tipos TypeScript básicos de ejemplo: `Id` y `BaseEntity`.
 - `skills/data-analysis/scripts/pandas_clean.py` es un ejemplo de limpieza exploratoria de CSV con pandas. El repositorio no incluye un manifest de dependencias para este script.
+- `uis/website/index.html` implementa una landing page estática con HTML5 semántico, Tailwind CSS mediante CDN, datos JSON-LD, metadatos SEO/Open Graph/Twitter, robots y una galería operativa bilingüe con imágenes temporales.
+- `uis/website/application.html` implementa un formulario accesible en tres fases.
+- `uis/website/validation.js` implementa validación JavaScript, mensajes bilingües, contador de caracteres y modales accesibles sin backend.
+- `uis/website/assets/` contiene imágenes temporales locales y capturas responsive; las imágenes y capturas pueden sustituirse por activos reales.
 
-Estos componentes son mínimos y no constituyen una aplicación desplegable ni un stack integrado.
+Estos componentes constituyen una primera interfaz estática. Todavía no forman un stack integrado con API, base de datos, CI o despliegue.
 
 ## Arquitectura documentada
 
@@ -65,6 +69,7 @@ En la revisión de la estructura actual no se encontraron:
 - Un `Dockerfile` o `docker-compose.yml`.
 - Workflows de CI bajo `.github/workflows/`.
 - Configuración compartida de lint, formato, compilación o pruebas para todo el monorepo.
+- Pruebas automatizadas específicas para la implementación de `uis/website/`.
 - Un framework de frontend, API implementada, base de datos objetivo o estrategia de despliegue para el producto.
 
 La ausencia significa que no se encontró esa configuración en el repositorio revisado; no implica que la tecnología sea incompatible o que no pueda añadirse posteriormente.
