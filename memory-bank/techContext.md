@@ -24,13 +24,15 @@ Lo anterior describe el entorno de desarrollo. No demuestra qué runtimes, depen
 
 - `packages/shared/package.json` declara el paquete privado `@repo/shared-types`, versión `0.0.1`. No define scripts de ejecución, compilación o pruebas.
 - `packages/shared/types/index.ts` contiene tipos TypeScript básicos de ejemplo: `Id` y `BaseEntity`.
+- `packages/trackflow-data/` contiene el paquete privado `@trackflow/data`, con TypeScript, modelos, operaciones de colecciones y búsquedas, cálculos, informes y validaciones exportados desde su archivo de entrada, además de comandos de comprobación de tipos y compilación. Utiliza `decimal.js` para cálculos decimales.
+- `uis/backoffice/` contiene una página interna de pruebas con HTML, Tailwind CSS mediante CDN y TypeScript. `esbuild` genera el JavaScript para navegador a partir de la página y el paquete de utilidades. Se han comprobado la respuesta HTTP y los controles en un DOM simulado; el estudiante abrió la página e indicó que aparentemente funciona, sin detallar una revisión exhaustiva.
 - `skills/data-analysis/scripts/pandas_clean.py` es un ejemplo de limpieza exploratoria de CSV con pandas. El repositorio no incluye un manifest de dependencias para este script.
 - `uis/website/index.html` implementa una landing page estática con HTML5 semántico, Tailwind CSS mediante CDN, datos JSON-LD, metadatos SEO/Open Graph/Twitter, robots y una galería operativa bilingüe con imágenes temporales.
 - `uis/website/application.html` implementa un formulario accesible en tres fases.
 - `uis/website/validation.js` implementa validación JavaScript, mensajes bilingües, contador de caracteres y modales accesibles sin backend.
 - `uis/website/assets/` contiene imágenes temporales locales y capturas responsive; las imágenes y capturas pueden sustituirse por activos reales.
 
-Estos componentes constituyen una primera interfaz estática. Todavía no forman un stack integrado con API, base de datos, CI o despliegue.
+Estos componentes constituyen interfaces estáticas y utilidades de datos. Todavía no forman un stack integrado con API, base de datos, CI o despliegue.
 
 ## Arquitectura documentada
 
@@ -52,7 +54,11 @@ Según la estructura acordada para este proyecto:
 - Las APIs y los servicios backend van bajo `services/`, siguiendo el README de esa carpeta.
 - No se debe crear un árbol paralelo de apps, frontend o API en otra ubicación. Antes de implementar, hay que revisar el README de la carpeta correspondiente.
 
-Estas rutas son convenciones de ubicación, no evidencia de que las aplicaciones ya estén creadas. En el estado actual, `uis/` y `services/` contienen sus README, pero no esas subcarpetas de producto. Tampoco se define aquí el enrutamiento entre dominios/hostnames ni el despliegue de las aplicaciones.
+Estas rutas son convenciones de ubicación. El sitio público `uis/website/` existe y `uis/backoffice/` contiene una página de pruebas, no una aplicación de gestión completa; los servicios backend todavía no están implementados. Tampoco se define aquí el enrutamiento entre dominios/hostnames ni el despliegue de las aplicaciones.
+
+### Decisiones para el Hito 2
+
+Se ha acordado ubicar las utilidades TypeScript reutilizables en `packages/trackflow-data/` y la página de pruebas en la aplicación interna `uis/backoffice/`. La página usa HTML y Tailwind CSS, y se conecta al paquete mediante un archivo generado con `esbuild`. El paquete incluye modelos y funciones de colecciones, búsquedas, cálculos, informes y validaciones. La [especificación](../docs/hitos/hito-02-procesamiento-datos/spec-hito-2.md) documenta el alcance y las dudas pendientes.
 
 ## Sistemas existentes de TrackFlow
 
@@ -60,9 +66,9 @@ El briefing empresarial y los archivos `CONTEXT.md` y `CONTEXT.es.md` describen 
 
 Esta descripción corresponde a los sistemas actuales de la empresa; no indica qué tecnologías se adoptarán para las aplicaciones nuevas de este repositorio.
 
-## Ausencias verificadas en el repositorio
+## Ausencias documentadas en la revisión anterior
 
-En la revisión de la estructura actual no se encontraron:
+En la revisión anterior a la preparación del Hito 2 no se encontraron:
 
 - Un `package.json` o `pyproject.toml` en la raíz, ni un `pnpm-workspace.yaml`.
 - Archivos `requirements*.txt` o configuración `tsconfig*.json`.
@@ -70,15 +76,15 @@ En la revisión de la estructura actual no se encontraron:
 - Workflows de CI bajo `.github/workflows/`.
 - Configuración compartida de lint, formato, compilación o pruebas para todo el monorepo.
 - Pruebas automatizadas específicas para la implementación de `uis/website/`.
-- Un framework de frontend, API implementada, base de datos objetivo o estrategia de despliegue para el producto.
+- Un framework de aplicación frontend, API implementada, base de datos objetivo o estrategia de despliegue para el producto.
 
-La ausencia significa que no se encontró esa configuración en el repositorio revisado; no implica que la tecnología sea incompatible o que no pueda añadirse posteriormente.
+Esta lista describe aquella revisión, no el estado actual de la configuración TypeScript: el paquete del Hito 2 ya cuenta con un `tsconfig.json`. Durante su preparación se ejecutó por error una instalación desde la raíz; el estado de los posibles archivos afectados allí requiere revisión, ya que el acceso a un archivo de bloqueo está restringido.
 
 ## Restricciones y decisiones pendientes
 
 - Las versiones de Python y Node.js indicadas arriba pertenecen al dev container. No se documentan versiones de producción.
-- No está definido si las aplicaciones compartirán dependencias y scripts desde la raíz o si cada proyecto mantendrá su propia configuración.
-- No se ha elegido framework de frontend, framework de backend, base de datos, mecanismo de despliegue ni proceso de CI.
+- No está definido si las aplicaciones compartirán dependencias y scripts desde la raíz o si cada proyecto mantendrá su propia configuración. Para el paquete previsto del Hito 2 se ha autorizado crear un manifiesto propio y, si es necesario, su archivo de bloqueo.
+- No se ha elegido un framework de aplicación frontend o backend, base de datos, mecanismo de despliegue ni proceso de CI.
 - El briefing indica que algunos servicios deben estar disponibles continuamente (24/7), pero no define un SLA ni un objetivo técnico cuantificado de disponibilidad.
 - No hay contratos de API, límites de rendimiento, requisitos de capacidad ni requisitos de seguridad específicos del producto establecidos en los archivos revisados.
 

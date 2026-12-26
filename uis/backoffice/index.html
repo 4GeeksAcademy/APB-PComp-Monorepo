@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Herramienta local para probar las utilidades de datos de TrackFlow." />
+    <title>Pruebas de datos | TrackFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <header class="bg-slate-900 text-white">
+      <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <p class="text-sm font-semibold uppercase tracking-widest text-teal-300">TrackFlow Tech</p>
+        <h1 class="mt-2 text-3xl font-bold">Laboratorio de datos</h1>
+        <p class="mt-3 max-w-3xl text-slate-300">Prueba las funciones de inventario y transportistas con datos de ejemplo. No se guardan ni se envían datos.</p>
+      </div>
+    </header>
+
+    <main class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6">
+      <section aria-labelledby="inventory-title" class="rounded-xl bg-white p-5 shadow-sm sm:p-7">
+        <h2 id="inventory-title" class="text-xl font-bold">Inventario</h2>
+        <p class="mt-1 text-sm text-slate-600">Combina filtros y ordena los productos por unidades disponibles.</p>
+        <form id="inventory-form" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <label class="grid gap-1 text-sm font-medium">
+            Almacén
+            <select id="warehouse" class="rounded border border-slate-300 bg-white px-3 py-2">
+              <option value="all">Todos</option>
+              <option value="Los Angeles">Los Ángeles</option>
+              <option value="Zaragoza">Zaragoza</option>
+            </select>
+          </label>
+          <label class="grid gap-1 text-sm font-medium">
+            Categoría
+            <select id="category" class="rounded border border-slate-300 bg-white px-3 py-2">
+              <option value="all">Todas</option>
+              <option value="Fashion">Moda</option>
+              <option value="Electronics">Electrónica</option>
+              <option value="Cosmetics">Cosmética</option>
+              <option value="Home">Hogar</option>
+              <option value="Other">Otras</option>
+            </select>
+          </label>
+          <label class="grid gap-1 text-sm font-medium">
+            Orden por stock
+            <select id="stock-order" class="rounded border border-slate-300 bg-white px-3 py-2">
+              <option value="asc">Menor a mayor</option>
+              <option value="desc">Mayor a menor</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-2 self-end pb-2 text-sm font-medium">
+            <input id="low-stock" type="checkbox" class="h-4 w-4 accent-teal-700" />
+            Solo stock bajo
+          </label>
+          <div class="sm:col-span-2 lg:col-span-4">
+            <button type="submit" class="rounded bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Aplicar filtros</button>
+          </div>
+        </form>
+        <p id="inventory-summary" role="status" class="mt-5 text-sm text-slate-700"></p>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full min-w-[36rem] text-left text-sm">
+            <thead class="border-b border-slate-200 text-slate-600">
+              <tr>
+                <th scope="col" class="py-2 pr-3">SKU</th>
+                <th scope="col" class="py-2 pr-3">Producto</th>
+                <th scope="col" class="py-2 pr-3">Almacén</th>
+                <th scope="col" class="py-2">Stock</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="search-title" class="rounded-xl bg-white p-5 shadow-sm sm:p-7">
+        <h2 id="search-title" class="text-xl font-bold">Búsquedas</h2>
+        <p class="mt-1 text-sm text-slate-600">Busca por SKU, identificador de envío o peso exacto.</p>
+        <div class="mt-5 grid gap-5 md:grid-cols-3">
+          <form id="sku-form" class="grid content-start gap-2">
+            <label for="sku" class="text-sm font-medium">SKU</label>
+            <input id="sku" type="text" placeholder="LAPTOP-DELL-15" class="rounded border border-slate-300 px-3 py-2" />
+            <button type="submit" class="rounded border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50">Buscar producto</button>
+            <p id="sku-result" role="status" class="text-sm text-slate-700"></p>
+          </form>
+          <form id="shipment-search-form" class="grid content-start gap-2">
+            <label for="shipment-id" class="text-sm font-medium">ID de envío</label>
+            <input id="shipment-id" type="text" placeholder="SH-2024-8821" class="rounded border border-slate-300 px-3 py-2" />
+            <button type="submit" class="rounded border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50">Buscar envío</button>
+            <p id="shipment-search-result" role="status" class="text-sm text-slate-700"></p>
+          </form>
+          <form id="weight-form" class="grid content-start gap-2" novalidate>
+            <label for="weight" class="text-sm font-medium">Peso del producto (kg)</label>
+            <input id="weight" type="number" step="any" min="0" placeholder="2.3" class="rounded border border-slate-300 px-3 py-2" />
+            <button type="submit" class="rounded border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50">Buscar por peso</button>
+            <p id="weight-result" role="status" class="text-sm text-slate-700"></p>
+          </form>
+        </div>
+      </section>
+
+      <section aria-labelledby="shipping-title" class="rounded-xl bg-white p-5 shadow-sm sm:p-7">
+        <h2 id="shipping-title" class="text-xl font-bold">Analizar un envío</h2>
+        <p class="mt-1 text-sm text-slate-600">Simulación: portátil de Zaragoza a Madrid. Cambia los valores para comprobar la validación y las recomendaciones.</p>
+        <form id="shipping-form" class="mt-5 grid gap-4 sm:grid-cols-3" novalidate>
+          <label class="grid gap-1 text-sm font-medium">
+            Cantidad
+            <input id="quantity" type="number" step="any" min="0" value="1" class="rounded border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="grid gap-1 text-sm font-medium">
+            Distancia (km)
+            <input id="distance" type="number" step="any" min="0" value="320" class="rounded border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="grid gap-1 text-sm font-medium">
+            Prioridad
+            <select id="priority" class="rounded border border-slate-300 bg-white px-3 py-2">
+              <option value="Standard">Estándar</option>
+              <option value="Express" selected>Exprés</option>
+              <option value="Same-day">El mismo día</option>
+            </select>
+          </label>
+          <div class="sm:col-span-3">
+            <button type="submit" class="rounded bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Validar y analizar</button>
+          </div>
+        </form>
+        <div id="shipping-result" role="status" aria-live="polite" class="mt-5 whitespace-pre-line rounded-lg bg-slate-50 p-4 text-sm text-slate-800">Todavía no se ha analizado ningún envío.</div>
+      </section>
+
+      <section aria-labelledby="reports-title" class="rounded-xl bg-white p-5 shadow-sm sm:p-7">
+        <h2 id="reports-title" class="text-xl font-bold">Informes</h2>
+        <p class="mt-1 text-sm text-slate-600">Calcula métricas con todos los datos de ejemplo, independientemente de los filtros.</p>
+        <button id="reports-button" type="button" class="mt-4 rounded bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Generar informes</button>
+        <div id="reports-result" role="status" aria-live="polite" class="mt-5 whitespace-pre-line rounded-lg bg-slate-50 p-4 text-sm text-slate-800">Todavía no se ha generado ningún informe.</div>
+      </section>
+    </main>
+    <script type="module" src="./dist/app.js"></script>
+  </body>
+</html>

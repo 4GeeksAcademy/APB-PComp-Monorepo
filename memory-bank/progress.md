@@ -1,10 +1,10 @@
 # Estado del desarrollo
 
-_Estado documentado a 8 de diciembre de 2026._
+_Estado documentado a 26 de diciembre de 2026._
 
 ## Situación actual
 
-El proyecto combina documentación y una primera implementación funcional estática del sitio público de TrackFlow en `uis/website/`. El repositorio todavía no contiene APIs, backoffice, agentes de producto ni infraestructura de despliegue implementados.
+El proyecto combina documentación, una primera implementación funcional estática del sitio público de TrackFlow en `uis/website/` y una página interna de pruebas en `uis/backoffice/`. Esa página no es una aplicación de gestión completa. El repositorio todavía no contiene APIs, agentes de producto ni infraestructura de despliegue implementados.
 
 ### Documentación completada
 
@@ -14,11 +14,16 @@ El proyecto combina documentación y una primera implementación funcional está
 - [`AGENTS.md`](../AGENTS.md) establece que la documentación nueva o modificada debe redactarse en español.
 - `.agents/rules/` contiene reglas para el Memory Bank, el flujo previo al commit y las rutas protegidas.
 - `.agents/skills/sincronizar-memory-bank/SKILL.md` documenta una skill para sincronizar el Memory Bank con cambios verificables.
-- La ubicación prevista del sitio público es `uis/website/`, la de la aplicación interna es `uis/backoffice/` y las APIs/servicios backend viven bajo `services/`. Esas subcarpetas de producto aún no están creadas.
+- El sitio público existe en `uis/website/` y la página interna de pruebas en `uis/backoffice/`; las APIs/servicios backend vivirán bajo `services/`. No hay una aplicación interna de gestión completa ni servicios backend implementados.
+- El [Hito 2](../docs/hitos/hito-02-procesamiento-datos/spec-hito-2.md) cuenta con briefing, especificación, plan y tareas. Su paquete TypeScript incluye modelos, operaciones de colecciones y búsquedas, cálculos, informes y validaciones; la página de pruebas está creada y el estudiante indicó que aparentemente funciona.
+- La documentación transversal de los hitos se organiza desde el [índice de `docs/`](../docs/README.es.md); la documentación específica del sitio web permanece junto al componente.
 
 ### Implementación visible
 
 - El paquete `@repo/shared-types` contiene tipos TypeScript básicos de ejemplo.
+- El paquete `@trackflow/data` contiene modelos, operaciones de colecciones y búsquedas, cálculos, informes y validaciones del Hito 2, exportados desde su archivo de entrada. Utiliza `decimal.js` para cálculos decimales. Se han comprobado resultados y casos límite, y los comandos `npm run typecheck` y `npm run build` se han ejecutado correctamente.
+- `sortByFields` permite ordenar entidades por varios campos de texto o numéricos con direcciones independientes, sin modificar el array original. Se han comprobado los tipos y casos puntuales de ordenación y validación de criterios.
+- `uis/backoffice/` contiene una página de pruebas con datos de ejemplo y advertencias de compatibilidad de transportistas. `npm run build:demo` comprobó sus tipos y generó el JavaScript con `esbuild`; se comprobaron los controles en un DOM simulado y la respuesta HTTP. El estudiante abrió la página e indicó que aparentemente funciona, sin detallar una revisión exhaustiva. Un intento posterior de repetir la comprobación de tipos de la página quedó bloqueado por la política de acceso al compilador.
 - `skills/data-analysis/scripts/pandas_clean.py` es un ejemplo de limpieza exploratoria con pandas.
 - `.devcontainer/devcontainer.json` configura el entorno de desarrollo.
 - `uis/website/index.html` contiene la landing page bilingüe, estructura HTML semántica, Tailwind CSS mediante CDN, datos JSON-LD y una galería operativa responsiva.
@@ -38,6 +43,8 @@ No se han acordado responsables ni fechas. Los siguientes elementos son temas de
 2. Verificar en VS Code Copilot Chat la carga efectiva de las reglas referenciadas desde `AGENTS.md` y la disponibilidad/invocación de la skill. La referencia local documenta las ubicaciones, pero esta verificación de ejecución no está registrada.
 3. Decidir la arquitectura de backend y si se adoptará FastAPI; las rutas de las aplicaciones están documentadas, pero no hay implementación ni decisión de despliegue.
 4. Acordar criterios de aceptación medibles para las entregas pendientes. Para el sitio web, el rendimiento Lighthouse debe alcanzar 80 como mínimo y superar 90 como objetivo ideal; la captura registrada muestra 91.
+5. Resolver las dudas abiertas de la especificación del Hito 2 y completar la revisión de la entrega. Se ha decidido no ampliar por ahora los controles de la página para ordenar transportistas o editar datos para sus validaciones.
+6. Revisar los posibles cambios en la raíz ocasionados por una instalación ejecutada allí por error. El acceso a un archivo de bloqueo está restringido y no se ha podido comprobar su contenido ni su estado.
 
 ## Criterio para actualizar este estado
 

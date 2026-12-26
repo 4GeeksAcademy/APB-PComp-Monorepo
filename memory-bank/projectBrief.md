@@ -2,7 +2,7 @@
 
 ## Propósito y estado
 
-Este documento resume el contexto empresarial, los problemas descritos en el briefing de la compañía y los resultados que el proyecto podría apoyar. No aprueba una implementación ni un alcance de entrega específicos. Las prioridades, entregables, fechas y metas de éxito de TrackFlow Tech no están confirmados en los documentos disponibles.
+Este documento resume el contexto empresarial, los problemas descritos en el briefing de la compañía y los resultados que el proyecto podría apoyar. Las prioridades, entregables, fechas y metas globales de TrackFlow Tech no están completamente confirmados. El alcance acordado del Hito 2 se recoge por separado en su especificación.
 
 ## Descripción del negocio
 
@@ -28,6 +28,10 @@ El briefing identifica necesidades en varios departamentos. Como resultados empr
 
 Son objetivos empresariales sintetizados a partir del briefing, no hitos de proyecto aprobados ni compromisos cuantificados.
 
+## Alcance acordado del Hito 2
+
+Se ha acordado desarrollar utilidades TypeScript para procesar y validar datos de inventario, envíos y transportistas, además de una página sencilla de pruebas. Esta entrega no incluye API, base de datos ni una aplicación de gestión completa. El alcance y las decisiones pendientes están detallados en la [especificación del Hito 2](../docs/hitos/hito-02-procesamiento-datos/spec-hito-2.md); los modelos, las funciones, las validaciones y la página de pruebas están implementados. El estudiante abrió la página e indicó que aparentemente funciona, sin detallar una revisión exhaustiva.
+
 ## Áreas afectadas
 
 - **Operaciones de almacén:** inventario, recepción de pedidos, picking, empaquetado y discrepancias de stock.
@@ -52,7 +56,7 @@ El briefing sugiere resultados que podrían medirse, pero no aporta líneas base
 
 - **Geografía:** el briefing detallado indica Estados Unidos y España; el placeholder anterior en español indicaba México y España. El contexto actualizado sigue el briefing detallado, pero la discrepancia debe confirmarse.
 - **Dirección:** las fuentes dan nombres distintos para el CEO y discrepan sobre quién creó TrackFlow Tech. Consulta las cautelas de [`CONTEXT.es.md`](../CONTEXT.es.md); no infieras un nombre oficial.
-- **Prioridades y alcance:** no se ha decidido qué departamentos, workflows e hitos abordará primero el proyecto.
+- **Prioridades y alcance:** fuera de los hitos ya documentados, no se ha decidido qué departamentos, workflows o entregas abordará después el proyecto.
 - **Criterios de éxito:** hay que acordar líneas base, metas, fuentes de medición y umbrales de aceptación antes de poder verificar la entrega.
 - **Expectativas de servicio:** el briefing indica que el agente de experiencia del cliente, el portal de seguimiento y el dashboard de operaciones deben estar disponibles de forma continua (24/7). No define un SLA ni una meta cuantificada de disponibilidad. El soporte en español e inglés es opcional o recomendable en algunas áreas; no se ha definido un idioma predeterminado para el proyecto.
 
